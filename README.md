@@ -1,5 +1,7 @@
 # Briefly
 
+<img width="1175" height="678" alt="Snímek obrazovky 2026-03-03 v 16 24 56" src="https://github.com/user-attachments/assets/05ef2135-fa94-411b-a889-9acde3b40399" />
+
 A Soft‑UI styled landing page + web app that turns long documents into:
 - Summary bullets
 - Decisions / risks / open questions
@@ -44,24 +46,6 @@ For local development, Vercel Functions run in production on Vercel. If you want
 
 ---
 
-## Deploy to Vercel (production)
-
-### 1) Push to GitHub
-Create a repo and push this project.
-
-### 2) Import to Vercel
-In Vercel:
-- **New Project** → import the repo
-- Build settings (usually auto-detected for Vite):
-  - **Build Command:** `npm run build`
-  - **Output Directory:** `dist`
-
-### 3) Set environment variables
-In Vercel → Project → **Settings → Environment Variables**:
-- `OPENAI_API_KEY` (required to enable AI)
-- `OPENAI_MODEL` (optional, default `gpt-5`)
-
-You can copy keys from `.env.example`.
 
 ### 4) Redeploy
 After adding env vars, redeploy (Vercel will rebuild with the new configuration).
