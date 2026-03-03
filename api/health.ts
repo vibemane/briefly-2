@@ -1,8 +1,13 @@
-export default function handler(req: any, res: any) {
-  // Basic health check + tells the UI whether AI is configured.
-  // Never expose secrets.
-  const ai = Boolean(process.env.OPENAI_API_KEY);
+// api/health.ts
+import type { VercelRequest, VercelResponse } from "@vercel/node";
 
-  res.setHeader('Content-Type', 'application/json');
-  res.status(200).send(JSON.stringify({ ok: true, ai }));
+export default function handler(req: VercelRequest, res: VercelResponse) {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  res.status(200).json({
+    ok: true,
+    ai: Boolean(process.env.OPENAI_API_KEY),
+    deployment: process.env.VERCEL_DEPLOYMENT_ID ?? null,
+    git: process.env.VERCEL_GIT_COMMIT_SHA ?? null,
+    env: process.env.VERCEL_ENV ?? null
+  });
 }
