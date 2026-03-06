@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Button } from './components/Button';
 
 function Nav() {
@@ -58,6 +59,7 @@ export default function AppLayout() {
           </div>
         </div>
       </footer>
+      <SpeedInsights />
     </>
   );
 }
